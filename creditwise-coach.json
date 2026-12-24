@@ -1,0 +1,219 @@
+{
+  "id": "CreditWiseCoach2",
+  "name": "CreditWise · AI plans and reminders",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Receive plan request",
+      "id": "a24b2000-92a3-4aac-9bdd-100000000000",
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "creditwise-coach",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "webhookId": "56ff7ce2-b17e-4b3b-b038-15614447d26a"
+    },
+    {
+      "name": "Validate pending tasks",
+      "id": "a24b2000-92a3-4aac-9bdd-100000000001",
+      "position": [
+        260,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const ids = $input.first().json.body.ids\nconst allowed = [\"late\",\"reduce\",\"pause\",\"reminders\",\"age\",\"low\",\"report\"]\nif (!Array.isArray(ids) || ids.length>7 || ids.some(id=>!allowed.includes(id)) || new Set(ids).size!==ids.length) throw Error('Invalid task list')\nreturn [{json:{ids}}]"
+      }
+    },
+    {
+      "name": "Prioritise credit factors",
+      "id": "a24b2000-92a3-4aac-9bdd-100000000002",
+      "position": [
+        520,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const pending = $input.first().json.ids\nconst order = [\"late\",\"reduce\",\"pause\",\"reminders\",\"age\",\"low\",\"report\"]\nconst ids = order.filter(id=>pending.includes(id))\nconst focus = ids[0] || 'maintenance'\nreturn [{json:{ids,focus}}]"
+      }
+    },
+    {
+      "name": "Generate plan with local Qwen",
+      "id": "a24b2000-92a3-4aac-9bdd-100000000003",
+      "position": [
+        780,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3041/plan",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    },
+    {
+      "name": "Schedule the week",
+      "id": "a24b2000-92a3-4aac-9bdd-100000000004",
+      "position": [
+        1040,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const {ids,plan,model,focus} = $input.first().json\nconst days = ids.map((id,i)=>Math.floor(i*7/ids.length))\nreturn [{json:{ids,plan,model,focus,days}}]"
+      }
+    },
+    {
+      "name": "Check every minute",
+      "id": "a24b2000-92a3-4aac-9bdd-100000000005",
+      "position": [
+        0,
+        290
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Record monthly progress",
+      "id": "a24b2000-92a3-4aac-9bdd-100000000006",
+      "position": [
+        260,
+        290
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3041/snapshot",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    },
+    {
+      "name": "Send due email reminders",
+      "id": "a24b2000-92a3-4aac-9bdd-100000000007",
+      "position": [
+        520,
+        290
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3041/dispatch",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive plan request": {
+      "main": [
+        [
+          {
+            "node": "Validate pending tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate pending tasks": {
+      "main": [
+        [
+          {
+            "node": "Prioritise credit factors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioritise credit factors": {
+      "main": [
+        [
+          {
+            "node": "Generate plan with local Qwen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate plan with local Qwen": {
+      "main": [
+        [
+          {
+            "node": "Schedule the week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check every minute": {
+      "main": [
+        [
+          {
+            "node": "Record monthly progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record monthly progress": {
+      "main": [
+        [
+          {
+            "node": "Send due email reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  }
+}

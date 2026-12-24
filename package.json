@@ -1,0 +1,17 @@
+{
+  "name": "arjun-chavan-creditwise",
+  "private": true,
+  "scripts": {
+    "start": "node live.cjs",
+    "basic": "node server.js",
+    "model": "node setup-model.cjs",
+    "test": "node --test test.js"
+  },
+  "dependencies": {
+    "@wllama/wllama": "4.1.0",
+    "mailparser": "3.15.9",
+    "nodemailer": "11.1.0",
+    "smtp-server": "3.23.1"
+  },
+  "engines": {"node": ">=24"}
+}

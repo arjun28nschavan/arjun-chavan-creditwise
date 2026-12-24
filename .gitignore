@@ -1,0 +1,15 @@
+*.sqlite*
+*.zip
+qa.cjs
+node_modules/
+.automation/
+package/
+npm.tgz
+*.log
+.coach/
+.cpu/
+.env
+.wasm/
+.env.*
+!.env.example
+*.gguf

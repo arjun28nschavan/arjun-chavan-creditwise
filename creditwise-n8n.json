@@ -1,0 +1,54 @@
+{
+  "id": "CreditWiseWeek01",
+  "name": "CreditWise weekly plan",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "83ce4014-ef91-48b5-91c8-f954981956c6",
+      "name": "Pending task count",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5c0de636-d6f2-41f3-baec-1cc66bd9c618",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "creditwise-week",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "43ce488c-7ac1-4231-b40c-5f3300bdee47",
+      "name": "Space tasks across seven days",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const count = $input.first().json.body.count\nif (!Number.isInteger(count) || count < 1 || count > 7) throw Error('Invalid task count')\nconst days = Array.from({length:count},(_,i)=>Math.floor(i*7/count))\nreturn [{json:{days}}]"
+      }
+    }
+  ],
+  "connections": {
+    "Pending task count": {
+      "main": [
+        [
+          {
+            "node": "Space tasks across seven days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

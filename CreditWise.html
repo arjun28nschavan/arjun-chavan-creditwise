@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreditWise | Credit overview</title><style>*{box-sizing:border-box}
+:root{--blue:#1461e7;--muted:#696d83;--line:#e9e9f2}
+body{margin:0;background:#f3f7fd;color:#1e2038;font:15px "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+#bar,nav,button,a,.row,h2,.factor,footer,.scorefoot,.fresh,.topics{display:flex;align-items:center;gap:9px}
+#bar,.row{justify-content:space-between}
+#bar{height:76px}
+button,a,select,input{font:inherit;color:inherit}
+button,a,select,input[type=checkbox]{cursor:pointer}
+button,a{background:none;border:none;padding:0;text-decoration:none;font-size:14px;font-weight:600;transition:.17s}
+button:hover,a:hover{color:var(--blue)}
+.logo{font-size:23px;letter-spacing:-1px;font-weight:750}
+i{background:var(--blue);color:white;display:grid;place-items:center;width:37px;height:37px;border-radius:12px}
+nav{color:var(--muted);gap:32px;height:100%;margin-right:4%}
+nav a{height:100%;border-bottom:3px solid transparent;padding-top:3px}
+.active{border-color:var(--blue);color:var(--blue)}
+.soft,.primary{border-radius:10px;padding:12px 18px;justify-content:center}
+.soft{background:#eaf3ff;color:#1461e7}
+.primary,.soft:hover{background:var(--blue);color:white}
+.primary{box-shadow:0 3px 8px #553aa721}
+.primary:hover{background:#083da6;color:white}
+.heading{margin:32px 0 24px}
+h1,h2,p{margin:0}
+h1{font-size:31px;letter-spacing:-1.2px}
+h2{font-size:19px;letter-spacing:-.45px}
+p,.row span,small,footer,.summary{color:var(--muted);font-size:14px;line-height:1.5}
+p{margin-top:5px}
+.cards{display:grid;grid-template-columns: .85fr 1.4fr;gap:22px}
+section,dialog{border:1px solid var(--line);background:white;border-radius:21px;padding:24px 27px;box-shadow:0 4px 14px #33326805;min-width:0}
+.score{background:radial-gradient(circle at 105% -15%,#57b5ff,transparent 57%),linear-gradient(120deg,#083da6,#126aff);color:white;border:none;position:relative;overflow:hidden;isolation:isolate}
+.score:before,.score:after{content:'';position:absolute;width:370px;height:370px;right:-225px;top:-165px;border-radius:50%;border:1px solid #ffffff29;box-shadow:0 0 0 23px #ffffff08,0 0 0 47px #ffffff08,0 0 0 71px #ffffff08;z-index:-1}
+.score:after{right:auto;left:-295px;top:190px}
+.score button{color:#ffffffcb}
+.dial{width:min(100%,306px);margin:0 auto}
+.dial svg{display:block}
+.scorefoot{border-top:1px solid #ffffff36;margin-top:17px;justify-content:center;padding-top:15px;color:#f0eeff;font-size:13px}
+select{border:1px solid #dddfea;padding:7px;border-radius:8px;font-size:13px;background:white}
+.summary{margin-top:10px}
+b{display:inline-block;font-size:13px;border-radius:7px;padding:4px 9px;color:#087958;background:#e2f8ef;font-weight:600}
+.summary b{margin-right:5px}
+.warn{color:#9a5506;background:#fff2db}
+.gray{color:#62647c;background:#f2f3f8}
+.bad{color:#bb3434;background:#fff0f0}
+.plot{position:relative;margin:29px 14px 30px 40px;height:calc(100% - 134px);min-height:150px;font-size:12px;color:var(--muted)}
+.gridline,.plot svg{position:absolute;width:100%;height:100%}
+.gridline{height:0;border-top:1px dashed #e1e1ee}
+.gridline span{position:absolute;left:-40px;top:-9px}
+.dot,.plot small{position:absolute;transform:translate(-50%,-50%)}
+.plot small{top:calc(100% + 22px);font-size:12px}
+.dot{width:11px;height:11px;border:2.5px solid var(--blue);border-radius:50%;background:white}
+.dot:last-of-type,.dot:hover,.dot:focus{background:var(--blue);box-shadow:0 0 0 5px #1461e71c}
+.dot span{display:none;position:absolute;background:#28214b;color:white;padding:4px 9px;border-radius:7px;bottom:13px;left:50%;transform:translateX(-50%);font-size:12px}
+.dot:hover span,.dot:focus span{display:block}
+.factors{margin-top:12px}
+.factor{gap:13px;padding:15px 0;font-size:14px;font-weight:500}
+.factor svg{color:#346ac2}
+.factor b{margin-left:auto}
+.factor+.factor,.task+.task{border-top:1px solid #efeff6}
+progress{appearance:none;border:none;width:100%;height:7px;margin:17px 0 8px;background:#eaf3ff;border-radius:5px;overflow:hidden;accent-color:var(--blue)}
+progress::-webkit-progress-bar{background:#eaf3ff}
+progress::-webkit-progress-value{background:var(--blue);border-radius:6px}
+.task{display:flex;gap:13px;padding:14px 0;cursor:pointer}
+.task small{display:block;margin-top:4px;font-size:13px}
+.task:has(:checked) strong{color:var(--muted);text-decoration:line-through}
+input[type=checkbox]{margin:2px 0;width:18px;height:18px;flex:none;accent-color:var(--blue)}
+footer{flex-wrap:wrap;margin:24px 0 35px;gap:20px;font-size:13px}
+footer span{margin-right:auto}
+footer button{font-size:13px}
+dialog{width:min(490px,94%);color:inherit;box-shadow:0 25px 90px #17133333}
+dialog::backdrop{background:#19183170;backdrop-filter:blur(4px)}
+dialog p,dialog form,.topics,#result,dialog a{margin-top:20px}
+dialog a{color:var(--blue)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}
+.fields label,.fresh{font-size:13px;font-weight:600}
+input:not([type=checkbox]){border:1px solid #dcdce9;border-radius:8px;width:100%;min-width:0;padding:10px;font-size:15px;font-weight:400}
+.fields input{margin-top:6px}
+.fresh{margin-bottom:20px}
+.topics{flex-wrap:wrap}
+.topics button{font-size:13px;padding:8px}
+#result{background:#eaf3ff;line-height:1.6;border-radius:12px;padding:16px;margin-bottom:20px}
+#error{color:#ad3030;margin-top:10px}
+#notice:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#211b3f;color:white;border-radius:12px;padding:13px 20px}
+@media(max-width:900px){
+.cards{grid-template-columns:1fr 1.25fr;gap:15px}
+section{padding:20px}
+nav{gap:16px;margin:0}
+.heading{margin:22px 0}
+}
+@media(max-width:740px){
+#bar{flex-wrap:wrap;height:auto;padding-top:13px}
+nav{order:3;width:100%;height:47px;justify-content:space-between;gap:0}
+nav a,nav button{font-size:13px;gap:5px}
+.cards{grid-template-columns:1fr}
+#plan{grid-row:3}
+h1{font-size:23px}
+h2{font-size:17px}
+.soft,.primary{padding:11px;font-size:13px}
+.plot{height:150px}
+.skip{display:none}
+footer{gap:12px}
+.row span{font-size:12px}
+dialog{padding:18px}
+}
+.gate header{display:none}
+.gate main{display:grid;place-items:center;min-height:100svh;padding:26px 0}
+.entry{width:min(990px,100%);display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;background:white;box-shadow:0 28px 85px #123c8517}
+.cover{background:radial-gradient(ellipse at bottom right,#409cff,transparent 70%),linear-gradient(145deg,#082b83,#0757df);color:white;padding:48px;position:relative;overflow:hidden}
+.cover:after{content:'';position:absolute;width:580px;height:580px;bottom:-320px;right:-280px;border-radius:50%;border:1px solid #ffffff33;box-shadow:0 0 0 36px #ffffff09,0 0 0 72px #ffffff09,0 0 0 108px #ffffff09;pointer-events:none}
+.cover i{background:white;color:#1563ec}
+.cover .logo{color:white}
+.cover h1{font-size:clamp(36px,4vw,50px);line-height:1.09;margin:52px 0 15px;letter-spacing:-2px}
+.cover p,.empty p{color:#deedff;font-size:16px;max-width:345px}
+.illustration{position:relative;margin:54px auto 0;max-width:335px;height:189px;z-index:1}
+.plastic,.mini{position:absolute;border:1px solid #ffffff69;border-radius:18px;padding:21px;box-shadow:0 15px 34px #00296444}
+.plastic{width:78%;height:156px;background:linear-gradient(125deg,#63c9ff,#236cff 56%,#133cb5);transform:rotate(-10deg);font:600 14px monospace}
+.chip{background:linear-gradient(135deg,#ffe9a6,#deb15a);width:34px;height:25px;border-radius:6px;margin:15px 0}
+.mini{background:white;right:0;bottom:0;color:#426183;font-size:13px;padding:15px 20px;width:49%}
+.mini strong{display:block;font-size:30px;color:#102754}
+.signin{border:0;padding:55px clamp(32px,5vw,64px);align-self:center}
+.signin label{display:block;margin:22px 0 0;font-size:14px;font-weight:600}
+.signin input:not([type=checkbox]){padding:13px;margin-top:8px}
+.signin .primary,.signin .soft{width:100%;padding:14px;margin-top:20px}
+.switch{text-align:center;margin:20px 0;font-size:14px}
+.switch button{display:inline;color:var(--blue)}
+.signin small{display:block;font-size:12px;text-align:center;margin-top:17px}
+.setup{max-width:710px;margin:32px auto;padding:32px}
+.setup>small,.setup a,.guide a,.week{color:var(--blue);font-weight:600}
+.setup h1{margin-top:6px}
+.setup h2,.guide p,.guide a{margin-top:22px}
+.setup a{margin-top:8px}
+.setup .fields{margin-top:14px}
+.empty{display:flex;align-items:flex-start;flex-direction:column;gap:14px}
+.week{margin:6px 0}
+#modal .task b{white-space:nowrap;align-self:flex-start}
+@media(max-width:850px){
+.entry{grid-template-columns:1fr;max-width:500px}
+.cover{padding:23px 26px}
+.cover h1{margin:20px 0 0;font-size:29px;letter-spacing:-1px}
+.cover br{display:none}
+.cover br:after{content:' '}
+.cover p,.illustration{display:none}
+.signin{padding:26px}
+.signin h1{font-size:24px}
+.setup{padding:20px;margin:16px auto}
+nav{gap:8px}
+}
+@media(max-width:740px){
+#bar .logo{font-size:19px;gap:5px}
+#bar .soft{padding:9px;margin-left:auto}
+#bar .soft svg{display:none}
+nav{order:5}
+}
+@media(max-width:380px){.fields{grid-template-columns:1fr}.signin{padding:18px}}
+#draft,#letters article{padding:16px;background:#edf5ff;border-radius:14px;line-height:1.55;margin:16px 0;white-space:pre-line;font-size:14px}
+.months{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:18px 0 25px}
+.months td,.months th{padding:9px 3px;border-bottom:1px solid var(--line)}
+#plan .week{display:inline-flex;margin-right:18px}
+</style></head>
+<body><header><div class="wrap" id="bar"></div></header>
+<main class="wrap" id="main">Loading your overview…</main>
+<dialog id="modal"></dialog><div role="status" id="notice"></div>
+<script>const icons={"Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","CreditCard":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","Bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>"}</script><script>function month(offset=0){
+  const now=new Date()
+  return new Date(Date.UTC(now.getFullYear(),now.getMonth()+offset,1)).toISOString().slice(0,7)
+}
+function sample(){
+  const history={}
+  ;[651,660,657,673,680,688,694,711,705,723,730,742].forEach((s,i)=>history[month(i-11)]=s)
+  return {score:742,limit:100000,balance:42000,loans:2,missed:0,enquiries:3,age:36,history,done:{[month()]:['reminders']},demo:true}
+}
+function blank(){
+  return {score:null,history:{},done:{},demo:false,setup:true}
+}
+function schedule(count){
+  return Array.from({length:count},(_,i)=>Math.floor(i*7/count))
+}
+const money=n=>'₹'+n.toLocaleString('en-IN')
+function analyze(p){
+  const usage=p.limit?p.balance*100/p.limit:null
+  const target=Math.floor(p.limit*0.3), gap=Math.max(0,p.balance-target)
+  const tasks=[]
+  function add(id,title,detail){tasks.push({id,title,detail})}
+  if(p.missed)add('late','Review missed payments','Check any overdue bills with your lender and agree on a repayment plan.')
+  if(gap)add('reduce','Reduce card usage to 30% or less','Pay down '+money(gap)+' when affordable to reach '+money(target)+' outstanding.')
+  if(p.enquiries>=3)add('pause','Space out credit applications','Review your '+p.enquiries+' recent enquiries before applying for more credit.')
+  add('reminders','Set up payment reminders','Schedule alerts before '+(p.loans?p.loans+' loan EMI due dates and ':'')+'bill due dates.')
+  if(p.age<12)add('age','Build a steady payment record','Review your statements each month and keep payments on time.')
+  if(p.limit&&!gap)add('low','Keep card balances low','Check balances against your '+money(p.limit)+' combined limit each week.')
+  add('report','Check your credit report','Review accounts and flag unfamiliar entries to the lender or bureau.')
+  return {usage,gap,tasks}
+}
+function update(p,b){
+  if(b?.action==='reset')return sample()
+  if(b?.action==='toggle'){
+    if(!analyze(p).tasks.some(t=>t.id===b.id))throw Error('Unknown task')
+    const ids=new Set(p.done[month()]||[])
+    ids.has(b.id)?ids.delete(b.id):ids.add(b.id)
+    p.done[month()]=[...ids]
+    return p
+  }
+  if(b?.action!=='save')throw Error('Invalid action')
+  for(const [k,max] of Object.entries({score:900,limit:1e9,balance:1e9,loans:999,missed:999,enquiries:999,age:1200})){
+    if(k==='score'&&b.score===null)continue
+    if(!Number.isInteger(b[k])||b[k]<(k==='score'?300:0)||b[k]>max)throw Error('Invalid '+k)
+  }
+  if(!b.limit&&b.balance)throw Error('Enter a credit limit for this balance.')
+  const next={...p}
+  for(const key of ['limit','balance','loans','score','age','enquiries','missed'])next[key]=b[key]
+  if(b.fresh===true){next.history={};next.done={};next.demo=false}
+  else if(p.limit!==b.limit||p.balance!==b.balance){
+    next.done[month()]=(next.done[month()]||[]).filter(id=>!['low','reduce'].includes(id))
+  }
+  next.setup=false
+  if(next.score!==null && b.recordScore!==false)next.history[month()]=next.score
+  else if(next.score===null)next.score=Object.values(next.history).at(-1)??null
+  return next
+}
+if(typeof module!=='undefined')module.exports={sample,update,analyze,month,blank,schedule}
+</script><script>const $=s=>document.querySelector(s)
+const icon=(name,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`
+let p,tasks,usage,gap,period=6,busy=false,timer
+const offline=location.protocol==='file:'
+const dateLabel=(m,long=false)=>new Date(m+'-01T12:00:00').toLocaleDateString('en-GB',long?{month:'long',year:'numeric'}:{month:'short'})
+function notify(msg){
+  $('#notice').textContent=msg
+  clearTimeout(timer)
+  timer=setTimeout(()=>$('#notice').textContent='',3500)
+}
+async function sync(body){
+  if(busy)return
+  busy=true
+  try{
+    let data
+    if(offline){
+      if(!storageKey())return auth()
+      guest=storageKey()==='cw-guest'
+      let profile=JSON.parse(localStorage.getItem(storageKey()))
+      if(body)profile=update(profile,body)
+      localStorage.setItem(storageKey(),JSON.stringify(profile))
+      data={profile,...(profile.setup?{}:analyze(profile))}
+    }else{
+      const res=await fetch('/api/profile',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
+      if(res.status===401)return auth()
+      data=await res.json()
+      guest=data.guest
+      connected=data.connected
+      fullCoach=data.extended
+      if(!res.ok)throw Error(data.error)
+    }
+    ;({profile:p,tasks,usage,gap}=data)
+    if(body&&body.action!=='toggle')$('#modal').close()
+    document.body.className=''
+    if(p.setup)return setup()
+    render()
+    if(body?.action==='save')notify('Profile and plan updated')
+  }catch(e){
+    if(!p)$('#main').textContent='Could not load profile. Reload to try again.'
+    if($('#error'))$('#error').textContent=e.message
+    else notify(e.message)
+  }finally{busy=false}
+}
+function gauge(){
+  if(p.score===null)return `<section class="score empty"><h2>Credit score</h2>${icon('ShieldCheck',54)}<h2>No score added</h2><p>Your plan is ready. Enter the score from your credit report whenever you have it.</p><button class="soft" onclick="edit()">Add score</button></section>`
+  const point=(n,r=114)=>[145-r*Math.cos(n*Math.PI),144-r*Math.sin(n*Math.PI)]
+  const arcs=['#ff8f89','#ffbb6b','#ffe487','#9be7bd','#52efd0'].map((c,i)=>
+    `<path d="M${point(i/5+.009)} A114 114 0 0 1 ${point((i+1)/5-.009)}" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round"/>`).join('')
+  const [x,y]=point((p.score-300)/600)
+  const label=p.score>=800?'Excellent':p.score>=700?'Good':p.score>=600?'Fair':'Needs attention'
+  return `<section class="score"><h2>Credit score <button aria-label="About score" onclick="about()">${icon('Info',17)}</button></h2>
+  <div class="dial"><svg viewBox="0 0 290 176">${arcs}<circle cx="${x}" cy="${y}" r="10" fill="#073b9d" stroke="white" stroke-width="5"/>
+  <g fill="white" text-anchor="middle"><text x="145" y="119" font-size="54" font-weight="700" letter-spacing="-2">${p.score}</text>
+  <text x="145" y="146" font-weight="600" font-size="15">${label}</text>
+  <g opacity=".8" font-size="13"><text x="31" y="169">300</text><text x="259" y="169">900</text></g></g></svg></div>
+  <div class="scorefoot">${icon('CalendarDays',16)} ${dateLabel(Object.keys(p.history).sort().at(-1),true)} · ${p.demo?'Demo score':'Self-reported'}</div></section>`
+}
+function chart(){
+  const entries=Object.entries(p.history).filter(([m])=>m>=month(1-period)).sort()
+  if(!entries.length)return `<section class="guide"><h2>Where do I find my score?</h2><p>1. Open CIBIL and verify your identity there.</p><p>2. Find the three-digit score on your report.</p><p>3. Select Edit profile and enter it here to track monthly changes. Leave it blank if you have no score yet.</p>${bureau}</section>`;const scores=entries.map(a=>a[1]),delta=scores.at(-1)-scores[0]
+  const step=Math.max(20,Math.ceil((Math.max(...scores)-Math.min(...scores)+10)/40)*10)
+  const base=Math.floor((Math.min(...scores)+Math.max(...scores))/20)*10-2*step
+  const pts=scores.map((s,i)=>[entries.length===1?300:10+i*580/(entries.length-1),160-(s-base)*40/step])
+  let path='M'+pts[0]
+  pts.slice(1).forEach(([x,y],i)=>{const [a,b]=pts[i],d=(x-a)*.42;path+=' C'+[a+d,b,x-d,y,x,y]})
+  return `<section class="trend"><div class="row"><h2>Score history</h2><select aria-label="History range" onchange="period=+this.value;render()">${[3,6,12].map(n=>`<option value="${n}" ${n===period?'selected':''}>Last ${n} months</option>`).join('')}</select></div>
+  <div class="summary">${scores.length>1?`<b class="${delta<0?'bad':''}">${delta>=0?'+':''}${delta} points</b> since ${dateLabel(entries[0][0],true)}`:'Add a score next month to see your trend.'}</div>
+  <div class="plot">${Array.from({length:5},(_,i)=>`<div class="gridline" style="top:${25*i}%"><span>${base+step*(4-i)}</span></div>`).join('')}
+  <svg viewBox="0 0 600 160" preserveAspectRatio="none"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#1975ff" stop-opacity=".28"/><stop offset="1" stop-color="#1975ff" stop-opacity=".01"/></linearGradient></defs>
+  <path d="${path} L590 160 H10 Z" fill="${pts.length>1?'url(#fade)':'none'}"/><path d="${path}" stroke="#1464ed" fill="none" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+  ${pts.map(([x,y],i)=>`<button class="dot" style="left:${x/6}%;top:${y/1.6}%" aria-label="${dateLabel(entries[i][0],true)} score ${scores[i]}"><span>${scores[i]}</span></button><small class="${pts.length>6&&i%2===0?'skip':''}" style="left:${x/6}%">${dateLabel(entries[i][0])}</small>`).join('')}</div></section>`
+}
+function factors(){
+ const rows=[
+ ['CalendarDays','Payment history',p.missed?p.missed+' missed':'On time',p.missed>0],
+ ['CreditCard','Card utilisation',usage===null?'No limit':+usage.toFixed(1)+'%',gap>0],
+ ['Clock3','Credit history',Math.floor(p.age/12)+'y '+p.age%12+'m',p.age<12],
+ ['Search','Credit enquiries',p.enquiries+' in 6 mo',p.enquiries>=3],
+ ['Landmark','Active loans',p.loans,null]]
+ return `<section><h2>Credit factors</h2><div class="factors">${rows.map(([i,l,v,w])=>`<div class="factor">${icon(i)}${l}<b class="${w===null?'gray':w?'warn':''}">${v}</b></div>`).join('')}</div></section>`
+}
+function plan(){
+ const done=p.done[month()]||[],count=tasks.filter(t=>done.includes(t.id)).length
+ return `<section id="plan"><div class="row"><h2>Improvement plan</h2><span>${count} of ${tasks.length} done</span></div><progress value="${count}" max="${tasks.length}"></progress><button class="week" onclick="weekly()">${icon("CalendarDays",17)}  ${fullCoach?'AI plan with n8n':connected?'Plan my week with n8n':'Plan my week'}</button>${fullCoach?'<button class="week" onclick="progressView()">Monthly progress &amp; email reminders →</button>':''}
+ ${tasks.map(t=>`<label class="task"><input type="checkbox" ${done.includes(t.id)?'checked':''} onchange="sync({action:'toggle',id:'${t.id}'})"><span><strong>${t.title}</strong><small>${t.detail}</small></span></label>`).join('')}</section>`
+}
+function render(){
+ $('#bar').innerHTML=`<a class="logo" href="#"><i>${icon('Layers',25)}</i>CreditWise</a><nav><a href="#">${icon('LayoutDashboard')}Overview</a><a href="#plan">${icon('ListChecks')}My plan</a><button onclick="calculator()">${icon('Calculator')}Calculator</button></nav><button class="soft" onclick="assistant()">${icon('Sparkles')}Ask Wise</button>${exitButton}`
+ $('#main').innerHTML=`<div class="row heading"><div><h1>Credit overview</h1><p>${p.demo?'Demo profile':guest?'Guest profile':'My profile'} · ${dateLabel(month(),true)}</p></div><button class="primary" onclick="edit()">${icon('Pencil',16)}Edit profile</button></div>
+ <div class="cards">${gauge()}${chart()}${factors()}${plan()}</div>
+ <footer><span>Educational demo · Scores depend on bureau data. Improvements aren’t guaranteed.</span><button onclick="about()">How it works</button>${guest?'<button onclick="resetDemo()">Reset demo</button>':''}</footer>`
+ highlight()
+}
+function highlight(){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===location.hash))}
+window.onhashchange=highlight
+function popup(title,content){
+ const d=$('#modal')
+ d.innerHTML=`<div class="row"><h2>${title}</h2><button aria-label="Close" onclick="this.closest('dialog').close()">${icon('X')}</button></div>${content}<div id="error" role="alert"></div>`
+ if(!d.open)d.showModal()
+}
+function fields(keys){
+ const names={score:'Score (300–900)',limit:'Total card limit (₹)',balance:'Card balance (₹)',loans:'Active loans',missed:'Missed payments (12 mo)',enquiries:'Credit enquiries (6 mo)',age:'Credit history (months)'}
+ return keys.map(k=>`<label>${names[k]}<input type="number" name="${k}" ${k==="score"?"":"required"} min="${k==='score'?300:0}" max="${({score:900,limit:1e9,balance:1e9,age:1200})[k]||999}" value="${k==='score'&&!p.history[month()]?'':p[k]??''}"></label>`).join('')
+}
+function edit(){
+ popup('Edit profile',`<p>Use sample figures only. Enter a report score to log it this month, or leave it blank to keep your previous entry. Enter zero for both card fields if you have no card.</p>${bureau}<form><div class="fields">${fields(['limit','balance','loans','missed','enquiries','age','score'])}</div>
+ ${p.demo?'<label class="fresh"><input type="checkbox" name="fresh"> Start fresh without demo history or tasks completed</label>':''}
+ <button class="primary">Save profile</button></form>`)
+ $('form').onsubmit=saveForm
+}
+function calculator(){
+ popup('Utilisation calculator',`<p>Try a different balance without changing your profile.</p><form><div class="fields">${fields(['limit','balance'])}</div><div id="result"></div><button class="primary">Apply to profile</button></form>`)
+ const f=$('form')
+ f.elements.limit.min=1
+ f.oninput=()=>{
+   const {usage,gap}=analyze({...p,limit:+f.elements.limit.value,balance:+f.elements.balance.value})
+   $('#result').innerHTML=f.matches(':valid')?`<h2>${+usage.toFixed(2)}% used</h2><p>${gap?'Reducing your balance by '+money(gap)+' would bring usage to 30% or less.':'Within the demo target of 30%.'} This target is illustrative.</p>`:'Enter a positive limit and a non-negative balance in whole rupees.'
+ }
+ f.oninput()
+ f.onsubmit=e=>{e.preventDefault();sync({...p,history:undefined,done:undefined,recordScore:false,action:'save',limit:+f.elements.limit.value,balance:+f.elements.balance.value})}
+}
+function assistant(){
+ popup('Ask Wise',`<p>Rule-based guide · Choose a topic or type a question.</p><div class="topics">${['How can I improve?','What is utilisation?','Missed EMIs','Why did my score drop?','Credit enquiries'].map(q=>`<button class="soft" onclick="answer(this.textContent)">${q}</button>`).join('')}</div><div id="result" aria-live="polite">What would you like to understand about your credit?</div><form class="row"><input aria-label="Question" maxlength="250" required placeholder="Ask about credit…"><button class="primary" aria-label="Ask">${icon('Send')}</button></form>`)
+ $('form').onsubmit=e=>{e.preventDefault();answer($('form input').value)}
+}
+function answer(q){
+ const next=tasks.find(t=>!p.done[month()]?.includes(t.id))
+ $('#result').textContent=/utili|balance|limit|card/i.test(q)?'Utilisation is your card balance divided by the total limit, multiplied by 100. '+(usage===null?'No limit entered.':money(p.balance)+' of '+money(p.limit)+' is '+ +usage.toFixed(2)+'%. Lower usage generally helps.'):
+ /emi|late|miss|payment/i.test(q)?'Missed payments can hurt your score. You recorded '+p.missed+' in the past year. Check overdue amounts with your lender and schedule due-date alerts.':
+ /drop|decreas|fall|down|why/i.test(q)?'Late payments, high balances or several new applications can contribute. Check your report for changes and errors. This demo cannot identify the exact cause.':
+ /enquir|inquir|appl/i.test(q)?'You entered '+p.enquiries+' enquiries in six months. Frequent lender checks can affect your score. Apply only when needed.':
+ /improv|help|plan|increase|raise/i.test(q)?(next?next.title+'. '+next.detail:'All tasks complete. Keep monitoring your report monthly.'):'Try asking about utilisation, payments, enquiries, a score drop or your plan.'
+}
+function about(){
+ popup('How it works',`<p>Scores are sample or manually entered values from 300 to 900. No bureau connection or score prediction.</p><p>Illustrative labels start at 600 for Fair, 700 for Good and 800 for Excellent. The plan flags usage above 30%, any missed payment, at least three enquiries in six months and history under one year. These are demo rules, not bureau cutoffs.</p><p>The checklist restarts each month. The full app keeps monthly summaries. The optional local n8n workflow receives task categories and the local model drafts suggestions. Data is saved ${offline?'in this browser':'in local SQLite using a browser cookie'}. Use fictional data only.</p><a href="https://www.cibil.com/frequent-queries" target="_blank" rel="noopener">Read CIBIL’s guidance ↗</a>`)
+}
+function resetDemo(){popup('Restore demo profile?',`<p>This replaces your saved profile, history and checklist with sample data.</p><button class="primary" onclick="sync({action:'reset'})">Restore demo</button>`)}
+</script><script>let fullCoach=false, guest=false,connected=false
+const brand='<a class="logo" href="#"><i>'+icon('Layers',25)+'</i>CreditWise</a>'
+const bureau='<a target="_blank" rel="noopener noreferrer" href="https://www.cibil.com/freecibilscore">Get your score from CIBIL ↗</a>'
+const exitButton='<button onclick="logout()">Log out</button>'
+const post=body=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+function auth(register=false){
+  $('#notice').textContent=''
+  document.body.className='gate'
+  $('#modal').close()
+  $('#bar').innerHTML=''
+  $('#main').innerHTML=`<div class="entry"><div class="cover">${brand}
+    <h1>Take charge of <br>your credit.</h1>
+    <p>Understand your score, see what affects it and make a plan for the week ahead.</p>
+    <div class="illustration" aria-hidden="true"><div class="plastic">${icon('Layers',32)}<div class="chip"></div>•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div>
+    <div class="mini">Sample score<strong>742</strong><svg viewBox="0 0 150 46"><path d="M0 42 Q14 42 32 28 T65 26 T96 17 T123 12 L147 3" fill="none" stroke="#1466ee" stroke-width="4"/><circle cx="146" cy="4" r="4" fill="#1466ee"/></svg></div></div>
+    </div><section class="signin"><h1>${register?'Create account':'Welcome back'}</h1>
+    <p>${register?'Set up a profile to build your first plan.':'Log in to your CreditWise account.'}</p>
+    <form><label>Email address<input required type="email" autocomplete="username" maxlength="254" placeholder="name@example.com" name="email"></label>
+    <label>Password<input required type="password" autocomplete="${register?'new':'current'}-password" name="password" minlength="10" maxlength="128" placeholder="At least 10 characters"></label>
+    <div id="error" role="alert"></div><button class="primary">${register?'Create account':'Log in'} ${icon('ArrowRight')}</button></form>
+    <div class="switch">${register?'Already registered?':'New to CreditWise?'} <button onclick="auth(${!register})">${register?'Log in':'Create account'}</button></div>
+    <button class="soft" onclick="enter('demo')">Explore demo profile</button>
+    <small>${offline?'Browser-only preview. Accounts stay on this device.':'Local assignment demo.'} Use fictional details and a unique test password.</small>
+    </section></div>`
+  $('form').onsubmit=e=>{e.preventDefault();enter(register?'register':'login',Object.fromEntries(new FormData(e.target)))}
+}
+function storageKey(){return sessionStorage.getItem('cw-user')}
+async function localLogin(action,{email,password}){
+  let key='cw-guest'
+  if(action==='demo')localStorage.setItem(key,JSON.stringify(sample()))
+  else{
+    key='cw-profile-'+email.trim().toLowerCase()
+    const encoder=new TextEncoder()
+    const login=JSON.parse(localStorage.getItem('auth-'+key)||'null')
+    const salt=login?.salt||crypto.randomUUID()
+    const base=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveBits'])
+    const hash=String(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:encoder.encode(salt),iterations:600000,hash:'SHA-256'},base,256)))
+    if(action==='register'){
+      if(login)throw Error('Email already registered. Please log in.')
+      localStorage.setItem('auth-'+key,JSON.stringify({salt,hash}))
+      localStorage.setItem(key,JSON.stringify(blank()))
+    }else if(hash!==login?.hash)throw Error('Incorrect email or password.')
+  }
+  sessionStorage.setItem('cw-user',key)
+}
+async function enter(action,body={}){
+  const buttons=document.querySelectorAll('.signin button')
+  buttons.forEach(b=>b.disabled=true)
+  try{
+    if(offline)await localLogin(action,body)
+    else{
+      const r=await fetch('/api/'+action,post(body))
+      if(!r.ok)throw Error((await r.json()).error)
+    }
+    await sync()
+  }catch(e){$('#error').textContent=e.message}
+  finally{buttons.forEach(b=>b.disabled=false)}
+}
+async function logout(){
+  if(offline)sessionStorage.removeItem('cw-user')
+  else if(!(await fetch('/api/logout',post({}))).ok)return notify('Please retry logout.')
+  p=null
+  location.hash=''
+  auth()
+}
+function setup(){
+  $('#bar').innerHTML=brand+exitButton
+  $('#main').innerHTML=`<section class="setup"><small>PROFILE SETUP</small>
+    <h1>Build your credit plan</h1><p>Use fictional figures for this demo. Enter 0 if a field doesn’t apply.</p>
+    <form><h2>1. Add your score <small>Optional</small></h2>
+    <p>Enter a score from your report, or leave it blank to get a plan without a score. CreditWise cannot fetch or calculate your CIBIL score.</p>
+    ${bureau}<div class="fields">${fields(['score'])}</div>
+    <h2>2. Add card totals</h2><p>Combine all your credit cards. Use whole rupees. Never enter a card number, PAN, PIN or OTP.</p>
+    <div class="fields">${fields(['limit','balance'])}</div>
+    <h2>3. Add repayment and credit history</h2><p>Use lender enquiries from your report and the age of your oldest credit account.</p>
+    <div class="fields">${fields(['loans','missed','enquiries','age'])}</div>
+    <div id="error" role="alert"></div><button class="primary">Build my plan ${icon('ArrowRight')}</button></form></section>`
+  $('form').onsubmit=saveForm
+}
+function saveForm(e){
+  e.preventDefault()
+  const body=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,k==='fresh'?true:v===''?null:Number(v)]))
+  sync({...body,action:'save'})
+}
+async function weekly(){
+  const pending=tasks.filter(t=>!p.done[month()]?.includes(t.id))
+  if(!pending.length&&!fullCoach)return popup('Week ahead','<p>All caught up. Review your credit report again next month.</p>')
+  popup('Week ahead','<p><span id="generating">Preparing your plan… The first local AI run may take a minute.</span></p>')
+  let data={source:'Local',days:schedule(pending.length)}
+  if(!offline){
+    try{
+      const r=await fetch('/api/week',post({}))
+      if(!r.ok)throw Error()
+      data=await r.json()
+      if(data.days.length!==pending.length)throw Error()
+    }catch{return popup('Week ahead','<p>Reload your profile and try again.</p>')}
+  }
+  if(!$('#generating'))return
+  popup('Week ahead',(fullCoach?'<div id="draft"></div>':'')+'<p>'+data.source+' schedule · Review your actual payment deadlines first. Never postpone a due payment.</p>'+pending.map((t,i)=>{
+    const d=new Date()
+    d.setDate(d.getDate()+data.days[i])
+    return '<div class="task"><b>'+d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</b><span><strong>'+t.title+'</strong><small>'+t.detail+'</small></span></div>'
+  }).join(''))
+  if(fullCoach){
+    $('#draft').textContent=data.plan?'AI draft · '+data.model+' — '+data.plan:'AI unavailable. Showing the rule-based plan.'
+    if(!pending.length)$('#draft').after(document.createTextNode('All actions complete. Check back next month.'))
+  }
+}
+async function progressView(options={}){
+  try{
+    const res=await fetch('/api/progress',post(options))
+    const info=await res.json()
+    if(!res.ok)throw Error(info.error)
+    popup('Monthly progress',`<p>Monthly snapshots update as you change your profile or complete tasks. Scores are self-reported.</p>
+      <table class="months"><thead><tr><th>Month</th><th>Score</th><th>Usage</th><th>Done</th></tr></thead><tbody>
+      ${info.months.map(s=>'<tr><td>'+dateLabel(s.month,true)+'</td><td>'+(s.score??'—')+'</td><td>'+(s.usage===null?'—':s.usage+'%')+'</td><td>'+s.done+'/'+s.total+'</td></tr>').join('')}</tbody></table>
+      <h2>Email reminders</h2>
+      <p>${info.external?'Delivery to your configured account email.':'Local test inbox only. No external email is sent.'} Enable for a monthly check-in and reminders on scheduled days. At most one per day while services run.</p>
+      <div class="topics"><button id="opt" class="primary">${info.enabled?'Turn off reminders':'Enable reminders'}</button><button class="soft" onclick="progressView()">Refresh inbox</button></div>
+      <p>${info.enabled?'On · n8n checks every minute.':'Off'} · ${info.inbox.length?'Recent messages':'Inbox empty'}</p><div id="letters"></div>`)
+    $('#opt').onclick=()=>progressView({enabled:!info.enabled,external:info.external})
+    for(const mail of info.inbox){
+      const item=document.createElement('article')
+      item.textContent=mail.subject+' · '+mail.kind+' · '+new Date(mail.sent).toLocaleString('en-IN')+'\n\n'+mail.body
+      $('#letters').append(item)
+    }
+  }catch(e){popup('Monthly progress','<p>Could not load progress. Refresh and sign in again.</p>')}
+}
+sync()
+</script></body></html>
