@@ -99,7 +99,7 @@ http.createServer(async(req,res)=>{
     let profile=JSON.parse(row.data)
     if(path==='/api/progress'){
       if(!progress||profile.setup)return reply(400,{error:'Start CreditWise with n8n and complete setup.'})
-      const external=!!(row.email&&process.env.SMTP_HOST&&process.env.SMTP_FROM&&row.email===process.env.SMTP_TO?.toLowerCase())
+      const external=coach.isRecipient(row.email)
       if(typeof input.enabled==='boolean'){
         if(input.enabled&&external&&input.external!==true)return reply(400,{error:'Confirm email delivery.'})
         progress.set(row.id,input.enabled,external)

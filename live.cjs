@@ -4,7 +4,6 @@ const {spawn,spawnSync}=require('node:child_process')
 const http=require('node:http')
 const {setTimeout:wait}=require('node:timers/promises')
 process.chdir(__dirname)
-if(fs.existsSync('.env'))process.loadEnvFile('.env')
 const base=path.resolve('.automation')
 const cli=path.join(base,'node_modules/n8n/bin/n8n')
 const app='http://127.0.0.1:3030'

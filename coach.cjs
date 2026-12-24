@@ -27,10 +27,20 @@ async function generate(ids){
    return text
 
 }
+function smtpSettings(){
+ const file=path.join(__dirname,'.env')
+ const local=fs.existsSync(file)?require('node:util').parseEnv(fs.readFileSync(file,'utf8')):{}
+ const config=local.SMTP_PASS?local:process.env
+ return config
+}
+function isRecipient(email){
+ const c=smtpSettings()
+ return !!(email&&c.SMTP_USER&&c.SMTP_PASS&&c.SMTP_HOST&&c.SMTP_FROM&&email===c.SMTP_TO?.toLowerCase())
+}
 async function deliver({subject,body,email,id}){
  const mailer=resolve('nodemailer')
- const {SMTP_HOST,SMTP_USER,SMTP_PASS,SMTP_TO,SMTP_FROM,SMTP_PORT}=process.env
- const external=!!(email&&SMTP_HOST&&SMTP_FROM&&SMTP_TO&&email===SMTP_TO.toLowerCase())
+ const {SMTP_HOST,SMTP_USER,SMTP_PASS,SMTP_TO,SMTP_FROM,SMTP_PORT}=smtpSettings()
+ const external=isRecipient(email)
  const message={from:external?SMTP_FROM:'CreditWise <coach@creditwise.test>',to:external?SMTP_TO:'inbox@creditwise.test',subject,text:body,messageId:'<'+id+'@creditwise.test>'}
  if(external){
    const port=Number(SMTP_PORT||465)
@@ -76,4 +86,4 @@ function start(db){
  local.listen(3041,'127.0.0.1')
  return progress
 }
-module.exports={start,generate,deliver,current}
+module.exports={start,generate,deliver,current,isRecipient}

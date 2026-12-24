@@ -13,3 +13,5 @@ npm.tgz
 .env.*
 !.env.example
 *.gguf
+arjun-chavan-creditwise/
+.vercel/

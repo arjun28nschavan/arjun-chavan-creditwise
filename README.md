@@ -1,5 +1,7 @@
 # CreditWise · Arjun Chavan
 
+[Try the browser demo](https://arjun-chavan-creditwise.vercel.app) · Use fictional data. The online preview keeps profiles in the browser. AI, n8n, SQLite and reminders run in the local version below.
+
 A local full-stack credit improvement assistant. CreditWise builds a checklist from self-reported financial information, drafts a weekly plan with a local language model and tracks progress by month.
 
 ![CreditWise preview](dashboard.png)
@@ -41,6 +43,8 @@ flowchart LR
 - **Privacy** uses fictional data only. Email, balances, scores and task text stay out of webhook requests. Local n8n execution history includes the task categories. The local demo uses salted scrypt password hashes and HttpOnly cookies. It lacks production controls such as verified email ownership, encrypted storage and hardened internal endpoints. Do not expose the local ports publicly.
 
 ## Email setup
+
+For Gmail, run `node gmail-setup.cjs` locally. Visit http://127.0.0.1:3043 within 30 minutes. Use a Google app password with two-step verification, never the normal Gmail password. The form sends one test message to the same Gmail address and stores the app password in the local .env file in plain text. Keep it private. Sign in to local CreditWise with that address using a separate password and enable reminders. Revoke the app password in Google after testing.
 
 By default messages go through an ephemeral loopback SMTP receiver, are parsed, and appear inside the app. No external mail leaves the laptop. To test real delivery, copy .env.example to .env privately. Configure SMTP_HOST, SMTP_PORT (465 or 587), SMTP_USER, SMTP_PASS, SMTP_FROM and a single permitted recipient SMTP_TO. Restart the stack and enable reminders from a registered profile matching that address. Never commit .env. Use only a recipient who consented. Disable and re-enable reminders after switching delivery modes.
 
